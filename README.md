@@ -1,187 +1,79 @@
-# Hotel-Bookings-EDA-and-Preprocessing
-
-## Dataset Description
-
-### Hotel Booking Demand Dataset
-
-This project uses the **Hotel Booking Demand Dataset** from Kaggle.
-
-The dataset contains hotel booking information for two types of hotels:
-- City Hotel
-- Resort Hotel
-
-It includes booking details such as customer information, arrival dates, length of stay, meal preferences, room types, booking changes, deposit types, and reservation status.
-
-### Dataset Information
-
-- **Dataset Name:** Hotel Booking Demand
-- **Total Records:** 119,390
-- **Total Features:** 32
-- **Problem Type:** Binary Classification
-- **Target Variable:** `is_canceled`
-
-### Objective
-
-The main objective is to analyze hotel booking patterns and develop a machine learning classification model to predict whether a hotel reservation will be cancelled or not.
-
-### Target Variable
-
-- `0` – Booking not cancelled
-- `1` – Booking cancelled
-
-### Dataset Source
-
-Kaggle: [Hotel Booking Demand Dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)
-
-
-## About the Project
-
-This project is based on the Hotel Booking Demand dataset. Our main goal is to explore the dataset, understand the patterns behind hotel bookings and cancellations, and prepare the data for a Machine Learning classification task.
-
-We have worked on different stages of data preprocessing, starting from understanding and cleaning the data to encoding, scaling, handling class imbalance, and selecting relevant features.
-
-The project is divided into five sections, with each team member responsible for a particular part of the workflow.
-
-## Key Highlights
-
-- Analyzed 119,390 hotel booking records.
-- Performed data cleaning and exploratory data analysis.
-- Handled missing values and outliers.
-- Applied numerical scaling and categorical encoding.
-- Addressed class imbalance using SMOTE.
-- Performed feature selection to identify relevant features.
-- Prepared the final dataset for machine learning model development.
-
-## What We Worked On
-
-### 1. Data Understanding & Exploratory Data Analysis (EDA)
-**Ashmi Fathima S**
-
-- Loading the dataset and understanding its structure.
-- Checking columns, data types, and basic statistical information.
-- Identifying and handling missing values.
-- Checking and removing duplicate records.
-- Performing univariate and bivariate analysis.
-- Creating visualizations to understand patterns and relationships.
-- Identifying the target variable.
-
-### 2. Feature Separation & Train-Test Split
-**Gokul R.S**
-
-- Separating independent features (X) and the target variable (y).
-- Preparing the dataset for training and testing.
-- Splitting the data into training and testing sets.
-- Using stratification to maintain the target variable's class distribution.
-- Separating numerical and categorical features for further preprocessing.
-
-### 3. Numerical Feature Preprocessing
-**Harisanker S Paleri**
-
-- Handling missing values in numerical columns.
-- Identifying outliers using boxplots and the IQR method.
-- Treating outliers using clipping.
-- Applying StandardScaler to numerical features.
-- Making sure the scaling process is fitted on training data and applied to testing data.
-
-### 4. Categorical Encoding
-**Arya R.B**
-
-- Identifying categorical features.
-- Applying One-Hot Encoding to categorical columns.
-- Handling unknown categories.
-- Encoding the target variable using Label Encoding.
-- Combining the processed numerical and categorical features.
-
-### 5. Class Imbalance & Feature Selection
-**Mahadevan M**
-
-- Checking the distribution of the target variable.
-- Handling class imbalance using SMOTE.
-- Performing correlation analysis.
-- Checking feature importance using Mutual Information.
-- Selecting relevant features.
-- Verifying the final processed datasets.
-
-## Tools & Libraries Used
-
-We used Python and the following libraries throughout the project:
-
-- **Pandas** – For working with and analysing the dataset.
-- **NumPy** – For numerical operations.
-- **Matplotlib** – For creating visualizations.
-- **Seaborn** – For statistical plots and data visualization.
-- **Scikit-learn** – For data splitting and preprocessing.
-- **Imbalanced-learn** – For handling class imbalance using SMOTE.
-- **Google Colab** – For writing and executing the notebook.
-- **GitHub** – For maintaining the project and collaborating as a team.
-  
-## Project Structure
-
-Hotel-Bookings-EDA-and-Preprocessing/
-│
-├── Hotel_Booking_Preprocessing.ipynb
-├── README.md
-└── hotel_bookings.csv
+# Hotel Booking Cancellation Prediction
 
 ## Dataset
 
-We used the Hotel Booking Demand dataset, which contains information about hotel reservations, including booking details, customer information, length of stay, arrival dates, distribution channels, and cancellation status.
+We used the [Hotel Booking Demand dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand) from Kaggle, covering bookings for a City Hotel and a Resort Hotel.
 
-Our target column is `is_canceled`:
+- **Records:** 119,390 (about 87,000 after removing duplicates)
+- **Original columns:** 32
+- **Problem type:** Binary classification
+- **Target:** `is_canceled` (`0` = not canceled, `1` = canceled)
 
-- `0` – Booking was not canceled.
-- `1` – Booking was canceled.
+## Objective
 
-## Project Workflow
+To build a supervised machine learning model that predicts whether a hotel booking will be canceled.
 
-Our preprocessing workflow follows this order:
+## Workflow
 
-1. Load and understand the dataset.
-2. Perform data cleaning and exploratory data analysis.
-3. Separate features and target variable.
-4. Split the data into training and testing sets.
-5. Handle missing numerical values and outliers.
-6. Scale numerical features.
-7. Encode categorical features.
-8. Handle class imbalance using SMOTE.
-9. Perform correlation analysis and feature selection.
-10. Verify the final processed data.
+1. Data understanding, cleaning and EDA
+2. Removal of unused and leakage-prone columns
+3. Stratified 80/20 train-test split
+4. Missing value imputation and standard scaling
+5. One-hot encoding of features and label encoding of the target
+6. Feature selection using Random Forest
+7. Class weighting for imbalance in selected models
+8. Training and tuning of four models
+9. Model comparison and advanced tuning of the best model
+10. Evaluation, saving, loading and prediction
 
-## Team Members
+Preprocessing is learned from training data only. The final comparison keeps preprocessing and feature selection inside a pipeline to avoid data leakage.
 
-This project was completed through the combined efforts of five members:
+## Model Comparison
 
-| No. | Name | Responsibility |
-|---|---|---|
-| 1 | Ashmi Fathima S | Data Understanding & EDA |
-| 2 | Gokul R.S | Feature Separation & Train-Test Split |
-| 3 | Harisanker S Paleri | Numerical Preprocessing |
-| 4 | Arya R.B | Categorical Encoding |
-| 5 | Mahadevan M | Class Imbalance & Feature Selection |
+| Model | CV Accuracy |
+|---|---|
+| **XGBoost (selected)** | **78.99%** |
+| Random Forest | 78.91% |
+| Logistic Regression | 75.37% |
+| Naive Bayes | 72.99% |
+
+## Final Model: Tuned XGBoost
+
+| Metric | Score |
+|---|---|
+| CV accuracy | 79.81% |
+| Test accuracy | 79.88% |
+| ROC-AUC | 0.8601 |
+| Precision (canceled) | 0.69 |
+| Recall (canceled) | 0.49 |
+| F1-score (canceled) | 0.57 |
+
+**Limitation:** about half of actual cancellations are missed. Future work could tune for recall or F1-score, or adjust the decision threshold.
+
+## Team Contributions
+
+| Member | Contribution |
+|---|---|
+| Ashmi Fathima S | Data understanding, EDA, XGBoost |
+| Gokul R.S | Feature separation, train-test split, Logistic Regression |
+| Harisanker S Paleri | Imputation, scaling, final model selection, evaluation and deployment |
+| Arya R.B | Encoding, Random Forest |
+| Mahadevan M | Correlation, feature selection, leakage checks, Naive Bayes |
+
+## Tools
+
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, XGBoost, Imbalanced-learn, Joblib, Google Colab and GitHub.
 
 ## How to Run
 
 1. Clone the repository:
-
-```bash
-git clone <repository-url>
-```
-
-2. Install the required libraries:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn
-```
-
-3. Open the `.ipynb` notebook in Google Colab or Jupyter Notebook.
-4. Make sure the dataset is available and update its file path if required.
-5. Run the notebook cells in order.
-
-## Current Project Status
-
-We have successfully completed the EDA and Data Preprocessing stages. The final notebook consolidates the contributions of all five team members.
-
-The project focuses on preparing the dataset for a Hotel Booking Cancellation Classification task. Model training and evaluation are outside the scope of this project.
-
----
-
+   ```bash
+   git clone <repository-url>
+   ```
+2. Install the libraries:
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn xgboost imbalanced-learn joblib
+   ```
+3. Open the notebook in Google Colab or Jupyter.
+4. Update the dataset file path.
+5. Run all cells in order.
